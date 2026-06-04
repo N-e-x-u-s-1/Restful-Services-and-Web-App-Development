@@ -1,0 +1,421 @@
+{
+  "_readme": "Swagger UI: http://localhost:3001/api/docs — Find each row by title (same as in Swagger). Login → Authorize: Bearer <token>. Replace PASTE-* with UUIDs from list endpoints.",
+  "accounts": {
+    "admin": { "email": "admin@tzw.ltd", "password": "Admin@123" },
+    "inspector": { "email": "inspector@tzw.ltd", "password": "Inspector@123" }
+  },
+  "endpoints": [
+    {
+      "title": "Health check",
+      "tag": "Health",
+      "method": "GET",
+      "path": "/health",
+      "auth": false,
+      "body": null
+    },
+    {
+      "title": "Register a new user",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "auth": false,
+      "body": {
+        "firstName": "Test",
+        "lastName": "User",
+        "email": "testuser@example.com",
+        "password": "TestPass123"
+      }
+    },
+    {
+      "title": "Login",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "auth": false,
+      "body": {
+        "email": "admin@tzw.ltd",
+        "password": "Admin@123"
+      }
+    },
+    {
+      "title": "Logout (optional Bearer token for audit log)",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "auth": false,
+      "body": null
+    },
+    {
+      "title": "Verify email with OTP",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/verify-email",
+      "auth": false,
+      "body": {
+        "email": "testuser@example.com",
+        "otp": "123456"
+      }
+    },
+    {
+      "title": "Resend verification OTP",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/resend-otp",
+      "auth": false,
+      "body": {
+        "email": "testuser@example.com"
+      }
+    },
+    {
+      "title": "Request password reset email",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "auth": false,
+      "body": {
+        "email": "admin@tzw.ltd"
+      }
+    },
+    {
+      "title": "Reset password with token",
+      "tag": "Auth",
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "auth": false,
+      "body": {
+        "token": "PASTE-RESET-TOKEN-FROM-EMAIL",
+        "password": "NewSecurePass123"
+      }
+    },
+    {
+      "title": "Get current user profile",
+      "tag": "Users",
+      "method": "GET",
+      "path": "/api/users/profile",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Update profile",
+      "tag": "Users",
+      "method": "PATCH",
+      "path": "/api/users/profile",
+      "auth": true,
+      "body": {
+        "firstName": "System",
+        "lastName": "Administrator",
+        "email": "admin@tzw.ltd"
+      }
+    },
+    {
+      "title": "Change password",
+      "tag": "Users",
+      "method": "POST",
+      "path": "/api/users/change-password",
+      "auth": true,
+      "body": {
+        "currentPassword": "Admin@123",
+        "newPassword": "Admin@12345"
+      }
+    },
+    {
+      "title": "List all users (admin)",
+      "tag": "Users",
+      "method": "GET",
+      "path": "/api/users",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Update user role (admin)",
+      "tag": "Users",
+      "method": "PATCH",
+      "path": "/api/users/{id}/role",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-USER-UUID-FROM-LIST-ALL-USERS"
+      },
+      "body": {
+        "role": "inspector"
+      }
+    },
+    {
+      "title": "Delete user (admin)",
+      "tag": "Users",
+      "method": "DELETE",
+      "path": "/api/users/{id}",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-ANOTHER-USER-UUID-NOT-YOUR-OWN"
+      },
+      "body": null
+    },
+    {
+      "title": "List extinguishers",
+      "tag": "Extinguishers",
+      "method": "GET",
+      "path": "/api/extinguishers",
+      "auth": true,
+      "query": {
+        "status": "Active",
+        "search": "FE-2024"
+      },
+      "body": null,
+      "note": "Query params are optional — leave empty in Swagger to list all."
+    },
+    {
+      "title": "Get extinguisher by ID",
+      "tag": "Extinguishers",
+      "method": "GET",
+      "path": "/api/extinguishers/{id}",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-EXTINGUISHER-UUID-FROM-LIST-EXTINGUISHERS"
+      },
+      "body": null
+    },
+    {
+      "title": "Register extinguisher (admin, inspector)",
+      "tag": "Extinguishers",
+      "method": "POST",
+      "path": "/api/extinguishers",
+      "auth": true,
+      "body": {
+        "serialNumber": "FE-TEST-999",
+        "location": "Swagger Test - Room 101",
+        "type": "CO2",
+        "size": "5 lb",
+        "installationDate": "2025-01-01",
+        "expiryDate": "2029-01-01",
+        "status": "Active"
+      }
+    },
+    {
+      "title": "Update extinguisher (admin, inspector)",
+      "tag": "Extinguishers",
+      "method": "PUT",
+      "path": "/api/extinguishers/{id}",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-EXTINGUISHER-UUID"
+      },
+      "body": {
+        "serialNumber": "FE-TEST-999",
+        "location": "Swagger Test - Room 102 (updated)",
+        "type": "CO2",
+        "size": "9 lb",
+        "installationDate": "2025-01-01",
+        "expiryDate": "2029-06-01",
+        "status": "Active"
+      }
+    },
+    {
+      "title": "Delete extinguisher (admin)",
+      "tag": "Extinguishers",
+      "method": "DELETE",
+      "path": "/api/extinguishers/{id}",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-EXTINGUISHER-UUID"
+      },
+      "body": null
+    },
+    {
+      "title": "List inspections",
+      "tag": "Inspections",
+      "method": "GET",
+      "path": "/api/inspections",
+      "auth": true,
+      "query": {
+        "status": "Pending"
+      },
+      "body": null
+    },
+    {
+      "title": "Schedule inspection",
+      "tag": "Inspections",
+      "method": "POST",
+      "path": "/api/inspections",
+      "auth": true,
+      "body": {
+        "extinguisherId": "PASTE-EXTINGUISHER-UUID",
+        "scheduledDate": "2026-07-15",
+        "scheduledTime": "10:00",
+        "inspectorId": null
+      }
+    },
+    {
+      "title": "Complete inspection (admin, inspector)",
+      "tag": "Inspections",
+      "method": "PATCH",
+      "path": "/api/inspections/{id}/complete",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-INSPECTION-UUID"
+      },
+      "body": {
+        "resultNotes": "Pressure OK. Tag replaced. Passed inspection."
+      }
+    },
+    {
+      "title": "Cancel inspection (admin, inspector)",
+      "tag": "Inspections",
+      "method": "DELETE",
+      "path": "/api/inspections/{id}",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-INSPECTION-UUID"
+      },
+      "body": null
+    },
+    {
+      "title": "List maintenance logs (admin, inspector)",
+      "tag": "Maintenance",
+      "method": "GET",
+      "path": "/api/maintenance",
+      "auth": true,
+      "query": {
+        "extinguisherId": "PASTE-EXTINGUISHER-UUID"
+      },
+      "body": null
+    },
+    {
+      "title": "Log maintenance (admin, inspector)",
+      "tag": "Maintenance",
+      "method": "POST",
+      "path": "/api/maintenance",
+      "auth": true,
+      "body": {
+        "extinguisherId": "PASTE-EXTINGUISHER-UUID",
+        "actionTaken": "Recharged cylinder and replaced hose",
+        "maintenanceDate": "2026-06-01",
+        "issuesIdentified": "Low pressure gauge reading",
+        "notes": "Test entry from Swagger"
+      }
+    },
+    {
+      "title": "Dashboard stats",
+      "tag": "Reports",
+      "method": "GET",
+      "path": "/api/reports/dashboard",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Inventory report (admin, inspector)",
+      "tag": "Reports",
+      "method": "GET",
+      "path": "/api/reports/inventory",
+      "auth": true,
+      "query": {
+        "period": "monthly"
+      },
+      "body": null
+    },
+    {
+      "title": "Inspection report (admin, inspector)",
+      "tag": "Reports",
+      "method": "GET",
+      "path": "/api/reports/inspections",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Compliance report (admin, inspector)",
+      "tag": "Reports",
+      "method": "GET",
+      "path": "/api/reports/compliance",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Maintenance report (admin, inspector)",
+      "tag": "Reports",
+      "method": "GET",
+      "path": "/api/reports/maintenance",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Export report as CSV or PDF (admin, inspector)",
+      "tag": "Reports",
+      "method": "GET",
+      "path": "/api/reports/export/{type}/{format}",
+      "auth": true,
+      "pathParams": {
+        "type": "inventory",
+        "format": "csv"
+      },
+      "body": null,
+      "examples": [
+        { "type": "inventory", "format": "csv" },
+        { "type": "compliance", "format": "pdf" },
+        { "type": "inspections", "format": "csv" },
+        { "type": "maintenance", "format": "pdf" }
+      ]
+    },
+    {
+      "title": "Get user notifications",
+      "tag": "Notifications",
+      "method": "GET",
+      "path": "/api/notifications",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Unread notification count",
+      "tag": "Notifications",
+      "method": "GET",
+      "path": "/api/notifications/unread-count",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Mark all notifications as read",
+      "tag": "Notifications",
+      "method": "PATCH",
+      "path": "/api/notifications/read-all",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Mark notification as read",
+      "tag": "Notifications",
+      "method": "PATCH",
+      "path": "/api/notifications/{id}/read",
+      "auth": true,
+      "pathParams": {
+        "id": "PASTE-NOTIFICATION-UUID"
+      },
+      "body": null
+    },
+    {
+      "title": "List activity log entries",
+      "tag": "Activity",
+      "method": "GET",
+      "path": "/api/activity",
+      "auth": true,
+      "query": {
+        "limit": 20,
+        "category": "extinguisher"
+      },
+      "body": null
+    },
+    {
+      "title": "Export activity log as text (admin, inspector)",
+      "tag": "Activity",
+      "method": "GET",
+      "path": "/api/activity/export",
+      "auth": true,
+      "body": null
+    },
+    {
+      "title": "Download on-disk activity log file (admin)",
+      "tag": "Activity",
+      "method": "GET",
+      "path": "/api/activity/file",
+      "auth": true,
+      "body": null
+    }
+  ]
+}

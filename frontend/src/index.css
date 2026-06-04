@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+  }
+  ::selection {
+    @apply bg-primary-200 text-primary-900;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border hover:bg-muted-foreground/30;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-primary-500 to-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary-600/25 transition-all duration-200 hover:from-primary-600 hover:to-primary-700 hover:shadow-md hover:shadow-primary-600/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:transform-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-foreground shadow-xs transition-all duration-200 hover:bg-primary-50/50 hover:border-primary-200 hover:text-primary-700 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-red-500 to-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:from-red-600 hover:to-red-700 hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  /* Forms */
+  .input-field {
+    @apply w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm placeholder:text-muted-foreground/70 transition-all duration-200 focus:outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-500/15 hover:border-primary-200;
+  }
+  .input-field-error {
+    @apply border-destructive focus:border-destructive focus:ring-destructive/15;
+  }
+  .textarea-field {
+    @apply w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm placeholder:text-muted-foreground/70 transition-all duration-200 focus:outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-500/15 hover:border-primary-200 resize-y min-h-[80px];
+  }
+  .label-field {
+    @apply block text-sm font-medium text-foreground mb-1.5;
+  }
+
+  /* Cards */
+  .auth-card {
+    @apply rounded-2xl border border-border/80 bg-white/95 p-6 sm:p-8 shadow-lg shadow-primary-900/5 backdrop-blur-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary-900/10;
+  }
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-xl border-b border-white/50 shadow-sm;
+  }
+  .dashboard-bg {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -30%, hsl(230 85% 96% / 0.9), transparent),
+      radial-gradient(ellipse 50% 40% at 100% 0%, hsl(230 75% 94% / 0.6), transparent),
+      radial-gradient(ellipse 40% 30% at 0% 100%, hsl(230 70% 95% / 0.4), transparent),
+      hsl(220 22% 98%);
+  }
+
+  /* Landing */
+  .landing-nav-link {
+    @apply relative text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-primary-600 after:transition-all after:duration-300 hover:after:w-full;
+  }
+  .landing-btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-primary-500 to-primary-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/30 transition-all duration-300 hover:from-primary-600 hover:to-primary-700 hover:shadow-xl hover:shadow-primary-600/40 hover:-translate-y-1 active:translate-y-0 active:scale-[0.98];
+  }
+  .landing-btn-outline {
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-border bg-white/80 backdrop-blur-sm px-7 py-3 text-sm font-semibold transition-all duration-300 hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-700 hover:-translate-y-1 active:scale-[0.98];
+  }
+  .landing-card {
+    @apply rounded-2xl border border-border/80 bg-white overflow-hidden shadow-sm transition-all duration-300 hover:border-primary-200/60 hover:shadow-xl hover:shadow-primary-900/5 hover:-translate-y-1;
+  }
+  .landing-stat {
+    @apply text-center transition-transform duration-300 hover:scale-105;
+  }
+  .pricing-card {
+    @apply rounded-2xl border p-6 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+  .pricing-card-highlight {
+    @apply border-primary-300 bg-gradient-to-b from-primary-50/80 to-white shadow-lg shadow-primary-600/10 ring-1 ring-primary-200 scale-[1.02];
+  }
+
+  /* Dashboard */
+  .table-row-interactive {
+    @apply transition-all duration-200 hover:bg-primary-50/40 hover:shadow-[inset_3px_0_0_0] hover:shadow-primary-500;
+  }
+  .chip-filter {
+    @apply rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+  .chip-filter-active {
+    @apply border-primary-300 bg-primary-50 text-primary-700 shadow-sm shadow-primary-500/10;
+  }
+  .chip-filter-inactive {
+    @apply border-border bg-white text-muted-foreground hover:border-primary-200 hover:text-primary-600;
+  }
+  .icon-btn {
+    @apply flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-all duration-200 hover:bg-primary-50 hover:text-primary-600 hover:scale-105 active:scale-95;
+  }
+  .link-action {
+    @apply text-xs font-semibold text-primary-600 transition-all duration-200 hover:text-primary-700 hover:underline underline-offset-4;
+  }
+  .select-field {
+    @apply w-full rounded-xl border border-border bg-white px-3 py-2.5 text-sm transition-all duration-200 focus:outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-500/15 hover:border-primary-200;
+  }
+  .modal-overlay {
+    @apply fixed inset-0 z-[100] overflow-y-auto bg-black/40 backdrop-blur-sm p-4 pt-12 pb-12 sm:pt-16 sm:pb-16;
+  }
+  .modal-backdrop {
+    @apply fixed inset-0 -z-10;
+  }
+  .modal-panel {
+    @apply relative mx-auto w-full rounded-2xl border border-border bg-white p-6 shadow-dialog animate-scale-in;
+  }
+  .toast-success {
+    @apply fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-slide-up flex items-center gap-2.5 rounded-xl border border-green-200 bg-white px-4 py-3 shadow-lg shadow-green-500/10;
+  }
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-center;
+  }
+  .empty-state-icon {
+    @apply mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-primary-100 ring-1 ring-primary-200/50;
+  }
+
+  /* Marquee carousel */
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    animation: marquee-scroll linear infinite;
+    will-change: transform;
+  }
+  .marquee-track-group {
+    display: flex;
+    shrink: 0;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .marquee-card {
+    @apply shrink-0 rounded-2xl border border-border/80 bg-white shadow-sm transition-all duration-300 hover:border-primary-200 hover:shadow-md;
+  }
+  .marquee-card-sm {
+    @apply w-[280px] sm:w-[300px];
+  }
+  .marquee-card-md {
+    @apply w-[300px] sm:w-[340px];
+  }
+  .marquee-card-lg {
+    @apply w-[320px] sm:w-[380px];
+  }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@layer utilities {
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
+  .stagger-6 { animation-delay: 300ms; }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in-up,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-float,
+  .animate-slide-down {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .landing-card:hover,
+  .pricing-card:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
